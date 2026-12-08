@@ -108,10 +108,10 @@ export default function MuroOracion() {
             <span class="relative inline-flex rounded-full h-3 w-3 bg-amber-600"></span>
           </span>
           <div>
-            <h4 class="text-xs sm:text-sm font-bold text-slate-900 dark:text-stone-100 flex items-center gap-1.5">
+            <h2 class="text-xs sm:text-sm font-bold text-slate-900 dark:text-stone-100 flex items-center gap-1.5">
               <span>🕊️ Comunión de los Santos en Vivo:</span>
               <span class="text-amber-700 dark:text-amber-400">{hermanosEnVivo} fieles en oración</span>
-            </h4>
+            </h2>
             <p class="text-[11px] sm:text-xs text-stone-500 dark:text-stone-400">
               «Donde dos o tres están congregados en mi nombre, allí estoy yo en medio de ellos» (Mt 18, 20).
             </p>
@@ -133,9 +133,9 @@ export default function MuroOracion() {
           <span class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
             Muro de Oración Comunitaria
           </span>
-          <h3 class="font-serif text-xl sm:text-2xl font-bold text-slate-950 dark:text-stone-100">
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-slate-950 dark:text-stone-100">
             Deja tu intención para el Santo Rosario
-          </h3>
+          </h2>
           <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-400">
             Nuestra comunidad ofrece diariamente las decenas del Rosario por cada una de estas intenciones.
           </p>

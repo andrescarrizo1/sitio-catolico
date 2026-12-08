@@ -22,7 +22,7 @@ const baseSchema = z.object({
       'CC BY-SA 4.0',
       'Uso Editorial Justificado'
     ]),
-    url_fuente: z.string().url(),
+    url_fuente: z.url(),
   }),
   estatus_eclesial: z.enum([
     'Aprobado formalmente por la Santa Sede',
@@ -36,7 +36,7 @@ const baseSchema = z.object({
       titulo: z.string(),
       autor: z.string().optional(),
       tipo: z.enum(['Documento Eclesiástico', 'Estudio Científico / Médico', 'Libro Histórico', 'Prensa de la Época']),
-      url: z.string().url().optional(),
+      url: z.url().optional(),
       cita_o_referencia: z.string(),
       nivel_confianza: z.enum(['Primaria (Oficial / Laboratorio)', 'Secundaria Académica', 'Testimonial Documentada'])
     })

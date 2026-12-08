@@ -1038,9 +1038,9 @@ export default function RosaryApp({ initialLang = 'es', initialPrayerType }: Ros
 
               {/* Promesas de Cristo a Santa Faustina */}
               <div class="p-5 sm:p-6 rounded-2xl bg-stone-100/80 dark:bg-slate-950/80 border border-stone-200 dark:border-slate-800 space-y-4">
-                <h4 class="font-serif text-base font-bold text-slate-950 dark:text-stone-100 m-0">
+                <h3 class="font-serif text-base font-bold text-slate-950 dark:text-stone-100 m-0">
                   {ui.promisesTitle}
-                </h4>
+                </h3>
                 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
                   <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-800 space-y-1">
