@@ -802,6 +802,13 @@ export default {
       securityHeaders.set('Content-Security-Policy', "frame-ancestors 'self';");
     }
 
+    // Política de caché explícita para activos estáticos inmutables (/_astro/* y /fonts/*)
+    if (url.pathname.startsWith('/_astro/') || url.pathname.startsWith('/fonts/')) {
+      securityHeaders.set('Cache-Control', 'public, max-age=31536000, immutable');
+    } else if (url.pathname.startsWith('/icons/') || url.pathname.startsWith('/images/')) {
+      securityHeaders.set('Cache-Control', 'public, max-age=86400');
+    }
+
     return new Response(response.body, {
       status: response.status,
       statusText: response.statusText,
