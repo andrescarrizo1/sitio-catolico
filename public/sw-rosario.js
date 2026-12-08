@@ -63,11 +63,31 @@ self.addEventListener('install', (event) => {
         })
       );
 
-      // 3. Precachear todos los bundles JS/CSS descubiertos en /_astro/
-      if (discoveredBundles.size > 0) {
-        await Promise.allSettled(
-          Array.from(discoveredBundles).map((url) => assetsCache.add(url))
-        );
+      // 3. Precachear todos los bundles JS/CSS descubiertos y sus dependencias transitivas (.js)
+      const queue = Array.from(discoveredBundles);
+      const visited = new Set(queue);
+      while (queue.length > 0) {
+        const assetUrl = queue.shift();
+        try {
+          const res = await fetch(assetUrl, { cache: 'no-cache' });
+          if (res && res.ok) {
+            const clone = res.clone();
+            await assetsCache.put(assetUrl, clone);
+            if (assetUrl.endsWith('.js')) {
+              const code = await res.text();
+              const relImports = code.matchAll(/from\s*["']\.\/([a-zA-Z0-9._-]+\.js)["']/g);
+              for (const imp of relImports) {
+                const depUrl = `/_astro/${imp[1]}`;
+                if (!visited.has(depUrl)) {
+                  visited.add(depUrl);
+                  queue.push(depUrl);
+                }
+              }
+            }
+          }
+        } catch {
+          // Continuar con el resto de assets
+        }
       }
 
       await self.skipWaiting();
