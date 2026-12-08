@@ -328,16 +328,36 @@ export default function RosaryApp({ initialLang = 'es', initialPrayerType }: Ros
       }
     }
 
-    const savedPrayerType = localStorage.getItem('rosary_prayer_type') as 'rosario' | 'coronilla' | null;
-    if (savedPrayerType === 'coronilla' || savedPrayerType === 'rosario') {
-      setPrayerType(savedPrayerType);
+    const params = new URLSearchParams(window.location.search);
+    const urlPrayer = params.get('prayer')?.toLowerCase();
+    const urlMystery = params.get('misterio')?.toLowerCase() || params.get('mystery')?.toLowerCase();
+
+    if (urlPrayer === 'coronilla' || urlPrayer === 'rosario') {
+      setPrayerType(urlPrayer);
+      localStorage.setItem('rosary_prayer_type', urlPrayer);
+    } else if (initialPrayerType) {
+      setPrayerType(initialPrayerType);
+    } else {
+      const savedPrayerType = localStorage.getItem('rosary_prayer_type') as 'rosario' | 'coronilla' | null;
+      if (savedPrayerType === 'coronilla' || savedPrayerType === 'rosario') {
+        setPrayerType(savedPrayerType);
+      }
     }
 
-    const savedKey = localStorage.getItem('rosary_active_set');
-    if (savedKey && MISTERIOS_DATA[savedKey]) {
-      setActiveKey(savedKey);
+    if (urlMystery && MISTERIOS_DATA[urlMystery]) {
+      setActiveKey(urlMystery);
+      localStorage.setItem('rosary_active_set', urlMystery);
+      if (!urlPrayer && !initialPrayerType) {
+        setPrayerType('rosario');
+        localStorage.setItem('rosary_prayer_type', 'rosario');
+      }
     } else {
-      setActiveKey(getDailyMysteryKey());
+      const savedKey = localStorage.getItem('rosary_active_set');
+      if (savedKey && MISTERIOS_DATA[savedKey]) {
+        setActiveKey(savedKey);
+      } else {
+        setActiveKey(getDailyMysteryKey());
+      }
     }
 
     const savedFlame = localStorage.getItem('rosary_flame');
@@ -368,7 +388,9 @@ export default function RosaryApp({ initialLang = 'es', initialPrayerType }: Ros
 
     const savedVibrate = localStorage.getItem('rosary_vibrate');
     if (savedVibrate !== null) setVibrateEnabled(savedVibrate === 'true');
+  }, []);
 
+  useEffect(() => {
     // Manejador de teclado accesible
     const handleKeyDown = (e: KeyboardEvent) => {
       if (['INPUT', 'TEXTAREA', 'SELECT'].includes((e.target as HTMLElement)?.tagName)) return;
