@@ -19,7 +19,7 @@ const pillars = [
   },
   {
     title: 'Ciencia y Fe Forense',
-    description: 'El Santo Sudario de Turín (rayos X WAXS 2024), el ayate de Guadalupe (fenómeno corneal óptico) y los 7 criterios médicos del Bureau de Lourdes.',
+    description: 'El Santo Sudario de Turín (rayos X WAXS 2022), el ayate de Guadalupe (estudios infrarrojos CARA) y los 7 criterios médicos del Bureau de Lourdes.',
     href: '/ciencia-y-fe/',
     badge: 'Evidencia Física',
   },
@@ -63,34 +63,6 @@ const pillars = [
 
 const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, '') : (import.meta.env.PUBLIC_SITE_URL || 'https://razonyasombro.com');
 
-const websiteSchema = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'WebSite',
-      '@id': `${siteUrl}/#website`,
-      'url': `${siteUrl}/`,
-      'name': 'Razón y Asombro',
-      'description': 'Plataforma web católica dedicada a proclamar la verdad de Jesucristo, sus enseñanzas bíblicas y los signos documentados de la fe con el máximo rigor histórico y científico.',
-      'inLanguage': 'es',
-      'publisher': {
-        '@id': `${siteUrl}/#organization`
-      }
-    },
-    {
-      '@type': 'Organization',
-      '@id': `${siteUrl}/#organization`,
-      'name': 'Razón y Asombro',
-      'url': `${siteUrl}/`,
-      'logo': {
-        '@type': 'ImageObject',
-        'url': `${siteUrl}/favicon.svg`
-      },
-      'description': 'Plataforma web católica de divulgación doctrinal, investigación histórica de milagros y oración contemplativa.'
-    }
-  ]
-};
-
 const alternateLinks = [
   { hreflang: 'es', href: `${siteUrl}/` },
   { hreflang: 'en', href: `${siteUrl}/en/` },
@@ -104,9 +76,6 @@ const alternateLinks = [
   alternateLinks={alternateLinks}
   alternateUrl="/en/"
 >
-  <!-- Schema.org WebSite y Organization -->
-  <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
-
   <!-- Hero Principal -->
   <Hero
     badge="Fe Católica &middot; Verdad Revelada"
