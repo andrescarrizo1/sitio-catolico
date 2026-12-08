@@ -207,9 +207,115 @@ const webPageSchema = {
         </div>
       </div>
 
-      <main class="mt-4">
+      <div class="mt-4">
         <RosaryApp client:load />
-      </main>
+      </div>
+    </section>
+
+    <!-- Guía Semántica Completa de los 20 Misterios por Día de la Semana -->
+    <section aria-label="Los 20 Misterios del Santo Rosario por día" class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-800 shadow-xs space-y-6">
+      <div class="space-y-2 border-b border-stone-200 dark:border-slate-800 pb-4">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-950 dark:text-stone-100">
+          Los 20 Misterios del Santo Rosario según cada Día de la Semana
+        </h2>
+        <p class="text-sm sm:text-base text-stone-600 dark:text-stone-300 font-reading leading-relaxed">
+          Esta síntesis reúne los cuatro ciclos propuestos por San Juan Pablo II en <em>Rosarium Virginis Mariae</em> (n. 38) para que puedas identificar de inmediato qué misterios corresponden hoy, abrir el visor interactivo preseleccionado o consultar las meditaciones bíblicas completas de cada grupo.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <article class="p-5 rounded-xl bg-stone-50 dark:bg-slate-950/60 border border-amber-500/20 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-serif text-lg font-bold text-slate-950 dark:text-stone-100 m-0">
+              <a href="/rosario/misterios-gozosos/" class="hover:text-amber-700 dark:hover:text-amber-400">Misterios Gozosos</a>
+            </h3>
+            <span class="text-xs font-semibold text-amber-800 dark:text-amber-300">Lunes y Sábados</span>
+          </div>
+          <p class="text-xs text-stone-600 dark:text-stone-400 m-0">
+            Contemplan la Encarnación del Verbo y la vida oculta de Jesús en Nazaret junto a María y San José.
+          </p>
+          <ol class="list-decimal pl-5 space-y-1 text-xs sm:text-sm text-stone-700 dark:text-stone-300">
+            <li><a href="/rosario/misterios-gozosos/#primer-misterio" class="hover:underline">La Anunciación del Ángel a la Virgen María (Lc 1, 26-38)</a></li>
+            <li><a href="/rosario/misterios-gozosos/#segundo-misterio" class="hover:underline">La Visitación de María a su prima Santa Isabel (Lc 1, 39-56)</a></li>
+            <li><a href="/rosario/misterios-gozosos/#tercer-misterio" class="hover:underline">El Nacimiento de Jesús en Belén (Lc 2, 1-20)</a></li>
+            <li><a href="/rosario/misterios-gozosos/#cuarto-misterio" class="hover:underline">La Presentación del Niño Jesús en el Templo (Lc 2, 22-38)</a></li>
+            <li><a href="/rosario/misterios-gozosos/#quinto-misterio" class="hover:underline">El Niño Jesús perdido y hallado en el Templo (Lc 2, 41-52)</a></li>
+          </ol>
+          <div class="pt-2 flex flex-wrap gap-3 text-xs font-semibold">
+            <a href="/rosario/misterios-gozosos/" class="text-amber-700 dark:text-amber-400 hover:underline">Guía bíblica &rarr;</a>
+            <a href="/rosario/?misterio=gozosos" class="text-slate-700 dark:text-stone-300 hover:underline">Rezar Gozosos ahora &rarr;</a>
+          </div>
+        </article>
+
+        <article class="p-5 rounded-xl bg-stone-50 dark:bg-slate-950/60 border border-red-500/20 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-serif text-lg font-bold text-slate-950 dark:text-stone-100 m-0">
+              <a href="/rosario/misterios-dolorosos/" class="hover:text-red-700 dark:hover:text-red-400">Misterios Dolorosos</a>
+            </h3>
+            <span class="text-xs font-semibold text-red-800 dark:text-red-300">Martes y Viernes</span>
+          </div>
+          <p class="text-xs text-stone-600 dark:text-stone-400 m-0">
+            Recorren la Pasión redentora de Jesucristo desde Getsemaní hasta su sacrificio en el Calvario.
+          </p>
+          <ol class="list-decimal pl-5 space-y-1 text-xs sm:text-sm text-stone-700 dark:text-stone-300">
+            <li><a href="/rosario/misterios-dolorosos/#primer-misterio" class="hover:underline">La Oración y Agonía en el Huerto de Getsemaní (Lc 22, 41-44)</a></li>
+            <li><a href="/rosario/misterios-dolorosos/#segundo-misterio" class="hover:underline">La Flagelación de Nuestro Señor en la Columna (Jn 19, 1)</a></li>
+            <li><a href="/rosario/misterios-dolorosos/#tercer-misterio" class="hover:underline">La Coronación de Espinas (Mt 27, 27-29)</a></li>
+            <li><a href="/rosario/misterios-dolorosos/#cuarto-misterio" class="hover:underline">Jesús con la Cruz a Cuestas camino al Calvario (Lc 23, 26-28)</a></li>
+            <li><a href="/rosario/misterios-dolorosos/#quinto-misterio" class="hover:underline">La Crucifixión y Muerte de Nuestro Señor Jesucristo (Jn 19, 25-30)</a></li>
+          </ol>
+          <div class="pt-2 flex flex-wrap gap-3 text-xs font-semibold">
+            <a href="/rosario/misterios-dolorosos/" class="text-red-700 dark:text-red-400 hover:underline">Guía bíblica &rarr;</a>
+            <a href="/rosario/?misterio=dolorosos" class="text-slate-700 dark:text-stone-300 hover:underline">Rezar Dolorosos ahora &rarr;</a>
+          </div>
+        </article>
+
+        <article class="p-5 rounded-xl bg-stone-50 dark:bg-slate-950/60 border border-amber-500/20 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-serif text-lg font-bold text-slate-950 dark:text-stone-100 m-0">
+              <a href="/rosario/misterios-gloriosos/" class="hover:text-amber-700 dark:hover:text-amber-400">Misterios Gloriosos</a>
+            </h3>
+            <span class="text-xs font-semibold text-amber-800 dark:text-amber-300">Miércoles y Domingos</span>
+          </div>
+          <p class="text-xs text-stone-600 dark:text-stone-400 m-0">
+            Celebran la Resurrección de Cristo, el envío del Espíritu Santo y la glorificación de la Virgen María.
+          </p>
+          <ol class="list-decimal pl-5 space-y-1 text-xs sm:text-sm text-stone-700 dark:text-stone-300">
+            <li><a href="/rosario/misterios-gloriosos/#primer-misterio" class="hover:underline">La Gloriosa Resurrección de Nuestro Señor (Mt 28, 1-7)</a></li>
+            <li><a href="/rosario/misterios-gloriosos/#segundo-misterio" class="hover:underline">La Admirable Ascensión de Jesús a los Cielos (Hch 1, 9-11)</a></li>
+            <li><a href="/rosario/misterios-gloriosos/#tercer-misterio" class="hover:underline">La Venida del Espíritu Santo en Pentecostés (Hch 2, 1-4)</a></li>
+            <li><a href="/rosario/misterios-gloriosos/#cuarto-misterio" class="hover:underline">La Asunción de la Santísima Virgen en Cuerpo y Alma</a></li>
+            <li><a href="/rosario/misterios-gloriosos/#quinto-misterio" class="hover:underline">La Coronación de María Santísima como Reina (Ap 12, 1)</a></li>
+          </ol>
+          <div class="pt-2 flex flex-wrap gap-3 text-xs font-semibold">
+            <a href="/rosario/misterios-gloriosos/" class="text-amber-700 dark:text-amber-400 hover:underline">Guía bíblica &rarr;</a>
+            <a href="/rosario/?misterio=gloriosos" class="text-slate-700 dark:text-stone-300 hover:underline">Rezar Gloriosos ahora &rarr;</a>
+          </div>
+        </article>
+
+        <article class="p-5 rounded-xl bg-stone-50 dark:bg-slate-950/60 border border-blue-500/20 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-serif text-lg font-bold text-slate-950 dark:text-stone-100 m-0">
+              <a href="/rosario/misterios-luminosos/" class="hover:text-blue-700 dark:hover:text-blue-400">Misterios Luminosos</a>
+            </h3>
+            <span class="text-xs font-semibold text-blue-800 dark:text-blue-300">Jueves</span>
+          </div>
+          <p class="text-xs text-stone-600 dark:text-stone-400 m-0">
+            Iluminan el ministerio público de Jesucristo desde el Jordán hasta la Institución de la Eucaristía.
+          </p>
+          <ol class="list-decimal pl-5 space-y-1 text-xs sm:text-sm text-stone-700 dark:text-stone-300">
+            <li><a href="/rosario/misterios-luminosos/#primer-misterio" class="hover:underline">El Bautismo de Jesús en el Río Jordán (Mt 3, 13-17)</a></li>
+            <li><a href="/rosario/misterios-luminosos/#segundo-misterio" class="hover:underline">La Autorrevelación en las Bodas de Caná (Jn 2, 1-11)</a></li>
+            <li><a href="/rosario/misterios-luminosos/#tercer-misterio" class="hover:underline">El Anuncio del Reino de Dios y la Conversión (Mc 1, 14-15)</a></li>
+            <li><a href="/rosario/misterios-luminosos/#cuarto-misterio" class="hover:underline">La Transfiguración en el Monte Tabor (Lc 9, 28-35)</a></li>
+            <li><a href="/rosario/misterios-luminosos/#quinto-misterio" class="hover:underline">La Institución de la Sagrada Eucaristía (Mt 26, 26-28)</a></li>
+          </ol>
+          <div class="pt-2 flex flex-wrap gap-3 text-xs font-semibold">
+            <a href="/rosario/misterios-luminosos/" class="text-blue-700 dark:text-blue-400 hover:underline">Guía bíblica &rarr;</a>
+            <a href="/rosario/?misterio=luminosos" class="text-slate-700 dark:text-stone-300 hover:underline">Rezar Luminosos ahora &rarr;</a>
+          </div>
+        </article>
+      </div>
     </section>
 
     <!-- Fundamento Pastoral e Histórico de la Asignación Semanal -->

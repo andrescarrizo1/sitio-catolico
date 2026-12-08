@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/global/Breadcrumbs.astro';
+import RosaryApp from '../../components/rosario/RosaryApp.tsx';
 import { getGitCommitDate } from '../../utils/getGitDate';
 
 const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, '') : (import.meta.env.PUBLIC_SITE_URL || 'https://razonyasombro.com');
@@ -20,8 +21,8 @@ const articleSchema = {
     '@id': currentURL,
   },
   headline: 'The Chaplet of Divine Mercy: Prayers, Promises & Theological History',
-  description: 'How to pray the Chaplet of Divine Mercy on standard rosary beads. History of St. Faustina Kowalska, the 3 PM Hour, and the 14 promises of Jesus.',
-  image: [`${siteUrl}/og-default.jpg`],
+  description: 'How to pray the Chaplet of Divine Mercy on standard rosary beads. History of St. Faustina Kowalska, the 3 PM Hour of Mercy, and promises from her Diary.',
+  image: [`${siteUrl}/images/jesus-misericordioso-kazimirowski.jpg`],
   url: currentURL,
   datePublished: '2026-01-01T00:00:00Z',
   dateModified: getGitCommitDate('src/pages/en/divine-mercy-chaplet.astro'),
@@ -85,11 +86,12 @@ const howToSchema = {
 
 <BaseLayout
   title="The Chaplet of Divine Mercy: Prayers, Promises & History | Reason & Wonder"
-  description="How to pray the Chaplet of Divine Mercy on standard rosary beads. History of St. Faustina Kowalska, the 3 PM Hour, and the 14 promises of Jesus."
+  description="How to pray the Chaplet of Divine Mercy on standard rosary beads. History of St. Faustina Kowalska, the 3 PM Hour of Mercy, and promises from her Diary."
+  image="/images/jesus-misericordioso-kazimirowski.jpg"
   lang="en"
   ogType="article"
   alternateLinks={alternateLinks}
-  alternateUrl="/santos/faustina-kowalska/"
+  alternateUrl="/rosario/coronilla-divina-misericordia/"
 >
   <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(howToSchema)} />
@@ -124,23 +126,26 @@ const howToSchema = {
       </div>
     </header>
 
-    <!-- Interactive Callout -->
-    <div class="mb-10 p-5 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="space-y-1 text-center sm:text-left">
-        <p class="font-serif font-bold text-amber-900 dark:text-amber-300 text-sm">
-          Want to pray the Chaplet interactively?
-        </p>
-        <p class="text-xs text-amber-800/80 dark:text-amber-400">
-          Our online rosary application includes a dedicated Chaplet of Divine Mercy mode with real-time decade tracking.
-        </p>
+    <!-- Interactive Chaplet Experience (reusing RosaryApp in English Chaplet mode) -->
+    <section aria-label="Interactive Chaplet of Divine Mercy" class="mb-12 space-y-4">
+      <div class="p-4 sm:p-5 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="space-y-1 text-center sm:text-left">
+          <p class="font-serif font-bold text-amber-900 dark:text-amber-300 text-sm m-0">
+            Pray the Chaplet of Divine Mercy Interactively
+          </p>
+          <p class="text-xs text-amber-800/80 dark:text-amber-400 m-0">
+            Follow bead by bead below in English or Latin, or open the full interactive Rosary viewer.
+          </p>
+        </div>
+        <a
+          href="/en/interactive-rosary/?prayer=coronilla"
+          class="px-4 py-2 text-xs font-semibold rounded-xl bg-amber-700 hover:bg-amber-600 text-white shadow-sm transition-colors whitespace-nowrap"
+        >
+          Full-Screen Rosary &amp; Chaplet &rarr;
+        </a>
       </div>
-      <a
-        href="/en/interactive-rosary/"
-        class="px-4 py-2 text-xs font-semibold rounded-xl bg-amber-700 hover:bg-amber-600 text-white shadow-sm transition-colors whitespace-nowrap"
-      >
-        Pray the Chaplet Online &rarr;
-      </a>
-    </div>
+      <RosaryApp client:idle initialLang="en" initialPrayerType="coronilla" />
+    </section>
 
     <!-- Article Content -->
     <div class="prose prose-stone dark:prose-invert max-w-none space-y-8 font-reading text-slate-800 dark:text-stone-200 leading-relaxed">
@@ -233,10 +238,10 @@ const howToSchema = {
 
       <section class="space-y-4">
         <h2 class="font-serif text-2xl font-bold text-slate-950 dark:text-stone-100">
-          4. The Extraordinary Promises of Christ
+          4. Spiritual Promises Recorded in St. Faustina’s Diary
         </h2>
         <p>
-          Throughout Saint Faustina’s Diary, Jesus attached fourteen specific spiritual promises to the devout recitation of the Chaplet:
+          Popular devotional summaries often gather excerpts from Saint Faustina’s <em>Diary</em> into a list of "fourteen promises." For historical and doctrinal accuracy, it should be noted that Christ did not dictate a numbered list of fourteen points; rather, those summaries are devotional compilations of distinct passages scattered throughout the <em>Diary</em> (private revelation approved by the Church, which aids the faithful in living the Gospel without adding to Public Revelation, cf. <em>Catechism of the Catholic Church</em>, §67). Among the principal documented passages are:
         </p>
         <ul class="list-disc list-inside space-y-2 text-sm text-stone-700 dark:text-stone-300">
           <li><strong>Grace for the Dying:</strong> <em>«When they say this chaplet in the presence of the dying, I will stand between My Father and the dying person, not as the just Judge but as the merciful Savior.»</em> (Diary, 1541)</li>

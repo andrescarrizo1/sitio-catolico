@@ -170,6 +170,41 @@ const data = entry.data;
       </div>
     </div>
 
+    <!-- Lecturas Bíblicas y Oración Relacionadas -->
+    <section class="no-print mt-10 p-6 rounded-2xl bg-stone-100/70 dark:bg-slate-900/70 border border-stone-200 dark:border-slate-800 space-y-4">
+      <h2 class="font-serif text-lg font-bold text-slate-950 dark:text-stone-100 m-0">
+        Continúa tu Oración con la Sagrada Escritura
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
+        {entry.id !== 'salmo-91-oracion-de-proteccion' && (
+          <a href="/biblia/salmo-91-oracion-de-proteccion/" class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-800 hover:border-amber-500 transition-colors">
+            <span class="block text-xs font-bold text-amber-700 dark:text-amber-400">Salmo de Amparo</span>
+            <span class="font-serif font-semibold text-slate-900 dark:text-stone-100">Salmo 91: Oración de Protección &rarr;</span>
+          </a>
+        )}
+        {entry.id !== 'salmo-23-el-senor-es-mi-pastor' && (
+          <a href="/biblia/salmo-23-el-senor-es-mi-pastor/" class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-800 hover:border-amber-500 transition-colors">
+            <span class="block text-xs font-bold text-amber-700 dark:text-amber-400">Confianza y Paz</span>
+            <span class="font-serif font-semibold text-slate-900 dark:text-stone-100">Salmo 23: El Señor es mi Pastor &rarr;</span>
+          </a>
+        )}
+        {entry.id !== 'esperanza-ante-el-sufrimiento' && (
+          <a href="/biblia/esperanza-ante-el-sufrimiento/" class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-800 hover:border-amber-500 transition-colors">
+            <span class="block text-xs font-bold text-amber-700 dark:text-amber-400">Fortaleza en la Prueba</span>
+            <span class="font-serif font-semibold text-slate-900 dark:text-stone-100">Esperanza ante el Sufrimiento &rarr;</span>
+          </a>
+        )}
+        <a href="/jesus/sermon-de-la-montana-bienaventuranzas/" class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-800 hover:border-amber-500 transition-colors">
+          <span class="block text-xs font-bold text-amber-700 dark:text-amber-400">Evangelio</span>
+          <span class="font-serif font-semibold text-slate-900 dark:text-stone-100">Las Bienaventuranzas (Mt 5) &rarr;</span>
+        </a>
+        <a href="/rosario/misterios-de-hoy/" class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-800 hover:border-amber-500 transition-colors">
+          <span class="block text-xs font-bold text-amber-700 dark:text-amber-400">Oración Diaria</span>
+          <span class="font-serif font-semibold text-slate-900 dark:text-stone-100">Misterios del Rosario de Hoy &rarr;</span>
+        </a>
+      </div>
+    </section>
+
     <!-- Siguiente Paso pastoral -->
     <div class="no-print mt-10">
       <NextStep
