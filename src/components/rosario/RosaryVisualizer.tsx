@@ -146,6 +146,7 @@ interface RosaryVisualizerProps {
   onSelectBead: (bead: VisualBead) => void;
   mysteryName?: string;
   currentDecade: number;
+  lang?: 'es' | 'en' | 'la';
 }
 
 export default function RosaryVisualizer({
@@ -153,8 +154,10 @@ export default function RosaryVisualizer({
   completedBeadIds,
   onSelectBead,
   mysteryName,
-  currentDecade
+  currentDecade,
+  lang = 'es'
 }: RosaryVisualizerProps) {
+  const isEn = lang === 'en';
   return (
     <div class="relative w-full max-w-[420px] mx-auto select-none bg-stone-50/60 dark:bg-slate-950/60 rounded-3xl p-4 sm:p-5 border border-stone-200/80 dark:border-slate-800 shadow-inner flex flex-col items-center">
       
@@ -172,10 +175,10 @@ export default function RosaryVisualizer({
           >
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
           </svg>
-          <span class="uppercase tracking-wider text-[11px]">Rosario Interactivo</span>
+          <span class="uppercase tracking-wider text-[11px]">{isEn ? 'Interactive Rosary' : 'Rosario Interactivo'}</span>
         </div>
         <span class="text-[11px] text-stone-500 dark:text-stone-400">
-          Toca cualquier cuenta
+          {isEn ? 'Tap any bead' : 'Toca cualquier cuenta'}
         </span>
       </div>
 
@@ -498,15 +501,15 @@ export default function RosaryVisualizer({
       <div class="w-full mt-3 pt-2.5 border-t border-stone-200/50 dark:border-slate-800 flex flex-wrap items-center justify-around gap-2 text-[11px] text-stone-600 dark:text-stone-400">
         <div class="flex items-center gap-1.5">
           <span class="w-2.5 h-2.5 rounded-full bg-amber-500 shadow-sm"></span>
-          <span>Padre Nuestro</span>
+          <span>{isEn ? 'Our Father' : 'Padre Nuestro'}</span>
         </div>
         <div class="flex items-center gap-1.5">
           <span class="w-2.5 h-2.5 rounded-full bg-stone-300 dark:bg-stone-500 shadow-sm"></span>
-          <span>Ave María</span>
+          <span>{isEn ? 'Hail Mary' : 'Ave María'}</span>
         </div>
         <div class="flex items-center gap-1.5">
           <span class="w-2.5 h-2.5 rounded-full bg-amber-400 ring-2 ring-amber-500/60 animate-pulse"></span>
-          <span class="font-medium text-amber-700 dark:text-amber-400">Cuenta Actual</span>
+          <span class="font-medium text-amber-700 dark:text-amber-400">{isEn ? 'Current Bead' : 'Cuenta Actual'}</span>
         </div>
       </div>
 

@@ -27,12 +27,12 @@ const { title, description, href, badge, date, status } = Astro.props;
       )}
     </div>
 
-    <h3 class="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-stone-100 group-hover:text-amber-700 dark:group-hover:text-amber-400 transition-colors m-0">
+    <h2 class="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-stone-100 group-hover:text-amber-700 dark:group-hover:text-amber-400 transition-colors m-0">
       <a href={href} class="focus-visible:outline-none">
         <span class="absolute inset-0" aria-hidden="true"></span>
         {title}
       </a>
-    </h3>
+    </h2>
 
     <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed line-clamp-3 m-0">
       {description}

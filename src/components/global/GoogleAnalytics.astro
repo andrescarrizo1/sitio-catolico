@@ -71,12 +71,12 @@ const gaId = Astro.props.id || import.meta.env.PUBLIC_GA_MEASUREMENT_ID || 'G-H1
 
           if (scrollPercent >= 50 && !scrolled50) {
             scrolled50 = true;
-            window.trackGAEvent('scroll', { percent_scrolled: 50 });
+            window.trackGAEvent('reading_depth', { percent_scrolled: 50 });
           }
 
           if (scrollPercent >= 90 && !scrolled90) {
             scrolled90 = true;
-            window.trackGAEvent('scroll', { percent_scrolled: 90 });
+            window.trackGAEvent('reading_depth', { percent_scrolled: 90 });
           }
         },
         { passive: true }
@@ -133,6 +133,15 @@ const gaId = Astro.props.id || import.meta.env.PUBLIC_GA_MEASUREMENT_ID || 'G-H1
         // Detección de navegación interna dentro del ecosistema de oración y Rosario
         if (href.startsWith('/rosario/') && href !== window.location.pathname) {
           window.trackGAEvent('rosary_nav_click', {
+            destination_path: href,
+            source_path: window.location.pathname,
+          });
+          return;
+        }
+
+        // Detección de navegación interna dentro del cluster de la Divina Misericordia
+        if (href.startsWith('/divina-misericordia/') && href !== window.location.pathname) {
+          window.trackGAEvent('divina_misericordia_nav_click', {
             destination_path: href,
             source_path: window.location.pathname,
           });
