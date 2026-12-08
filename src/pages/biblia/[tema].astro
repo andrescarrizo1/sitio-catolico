@@ -15,6 +15,38 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const data = entry.data;
+const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, '') : (import.meta.env.PUBLIC_SITE_URL || 'https://razonyasombro.com');
+const currentURL = `${siteUrl}/biblia/${data.tema_slug || entry.id}/`;
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': currentURL,
+  },
+  headline: data.tema_titulo,
+  description: data.descripcion_pastoral,
+  image: [`${siteUrl}/og-default.jpg`],
+  url: currentURL,
+  inLanguage: 'es',
+  author: [
+    {
+      '@type': 'Organization',
+      name: 'Razón y Asombro',
+      url: `${siteUrl}/autor/`,
+    },
+  ],
+  publisher: {
+    '@type': 'Organization',
+    name: 'Razón y Asombro',
+    url: `${siteUrl}/`,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${siteUrl}/favicon.svg`,
+    },
+  },
+};
 ---
 
 <BaseLayout
@@ -22,6 +54,7 @@ const data = entry.data;
   description={data.descripcion_pastoral}
   ogType="article"
 >
+  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
     
     <Breadcrumbs
