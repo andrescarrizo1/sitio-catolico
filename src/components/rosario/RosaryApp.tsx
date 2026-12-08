@@ -1113,10 +1113,10 @@ export default function RosaryApp({ initialLang = 'es', initialPrayerType }: Ros
                 type="button"
                 onClick={() => window.print()}
                 class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-slate-700 hover:border-amber-500 font-semibold transition-colors flex items-center gap-1.5 no-print"
-                title="Imprimir guía o guardar en PDF"
+                title={language === 'en' ? 'Print guide or save as PDF' : 'Imprimir guía o guardar en PDF'}
               >
                 <span>🖨️</span>
-                <span class="hidden sm:inline">Imprimir / PDF</span>
+                <span class="hidden sm:inline">{language === 'en' ? 'Print / PDF' : 'Imprimir / PDF'}</span>
               </button>
 
               <button
@@ -1187,6 +1187,7 @@ export default function RosaryApp({ initialLang = 'es', initialPrayerType }: Ros
                 onSelectBead={handleSelectSvgBead}
                 mysteryName={prayerType === 'coronilla' ? coronillaItem?.titulo : mystery?.titulo}
                 currentDecade={currentDecade}
+                lang={language}
               />
 
               {/* Barra de Progreso */}
