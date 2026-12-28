@@ -39,7 +39,9 @@ const articleSchema = {
     "url": `${siteUrl}/`,
     "logo": {
       "@type": "ImageObject",
-      "url": `${siteUrl}/favicon.svg`
+      "url": `${siteUrl}/icons/icon-512.png`,
+      "width": 512,
+      "height": 512
     }
   }
 };
@@ -65,7 +67,7 @@ const faqItems = [
 ---
 
 <BaseLayout
-  title="Misterios Dolorosos del Rosario | Razón y Asombro"
+  title="Misterios Dolorosos del Rosario (Martes y Viernes): Meditación Bíblica"
   description="Guía bíblica y teológica de los Misterios Dolorosos del Santo Rosario (martes y viernes). Pasajes evangélicos, frutos espirituales y meditación profunda."
   image="/images/rosario-manos-devocion.jpg"
   alternateLinks={alternateLinks}
@@ -119,7 +121,7 @@ const faqItems = [
         <a href="/rosario/misterios-gloriosos/" class="px-3 py-1.5 rounded-lg bg-stone-100 dark:bg-slate-800 text-stone-700 dark:text-stone-300 hover:bg-stone-200 dark:hover:bg-slate-700 transition-colors">
           Misterios Gloriosos (Mié / Dom) &rarr;
         </a>
-        <a href="/rosario/?misterio=dolorosos" class="px-3.5 py-1.5 rounded-lg bg-red-700 hover:bg-red-800 text-white font-semibold transition-colors">
+        <a href="/rosario/#misterio=dolorosos" class="px-3.5 py-1.5 rounded-lg bg-red-700 hover:bg-red-800 text-white font-semibold transition-colors">
           Rezar Dolorosos en el Visor &rarr;
         </a>
       </div>

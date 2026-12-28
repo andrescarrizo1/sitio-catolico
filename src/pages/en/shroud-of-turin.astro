@@ -2,9 +2,11 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/global/Breadcrumbs.astro';
 import { getGitCommitDate } from '../../utils/getGitDate';
+import sabanaImg from '../../assets/sabana-santa-completa.jpg';
 
 const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, '') : (import.meta.env.PUBLIC_SITE_URL || 'https://razonyasombro.com');
 const currentURL = `${siteUrl}/en/shroud-of-turin/`;
+const shroudImageUrl = new URL(sabanaImg.src, siteUrl).toString();
 
 const alternateLinks = [
   { hreflang: 'es', href: `${siteUrl}/ciencia-y-fe/sabana-santa-de-turin/` },
@@ -19,34 +21,37 @@ const articleSchema = {
     '@type': 'WebPage',
     '@id': currentURL,
   },
-  headline: 'The Shroud of Turin: STURP, Carbon-14, and What Science Actually Says',
+  headline: 'The Shroud of Turin: STURP, Carbon-14, and Scientific Studies',
   description: 'Forensic and documentary investigation of the Shroud of Turin: STURP findings, blood chemistry (AB male), the 1988 Carbon-14 dating debate, 2026 microscopic sample review, and 2022 WAXS X-ray models.',
-  image: [`${siteUrl}/og-default.jpg`],
+  image: [shroudImageUrl],
   url: currentURL,
   datePublished: '2026-01-01T00:00:00Z',
   dateModified: getGitCommitDate('src/pages/en/shroud-of-turin.astro'),
   author: [
     {
       '@type': 'Organization',
-      name: 'Razón y Asombro',
+      name: 'Reason & Wonder',
       url: `${siteUrl}/autor/`,
     },
   ],
   publisher: {
     '@type': 'Organization',
-    name: 'Razón y Asombro',
-    url: `${siteUrl}/`,
+    name: 'Reason & Wonder',
+    url: `${siteUrl}/en/`,
     logo: {
       '@type': 'ImageObject',
-      url: `${siteUrl}/favicon.svg`,
+      url: `${siteUrl}/icons/icon-512.png`,
+      width: 512,
+      height: 512,
     },
   },
 };
 ---
 
 <BaseLayout
-  title="The Shroud of Turin: STURP, Carbon-14, and Modern Scientific Studies | Reason & Wonder"
+  title="The Shroud of Turin: STURP, Carbon-14 & Scientific Studies"
   description="Forensic and documentary investigation of the Shroud of Turin: STURP findings, blood chemistry (AB male), the 1988 Carbon-14 dating debate, 2026 microscopic sample review, and 2022 WAXS X-ray models."
+  image={sabanaImg.src}
   lang="en"
   ogType="article"
   alternateLinks={alternateLinks}
@@ -56,8 +61,8 @@ const articleSchema = {
 
   <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
     <Breadcrumbs
+      lang="en"
       crumbs={[
-        { label: 'Science & Faith' },
         { label: 'The Shroud of Turin' }
       ]}
     />

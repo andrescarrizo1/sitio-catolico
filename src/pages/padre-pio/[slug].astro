@@ -21,6 +21,8 @@ const { Content } = await render(entry);
 <FactLayout
   title={entry.data.titulo}
   resumen={entry.data.resumen}
+  seoTitle={entry.data.seo_title}
+  seoDescription={entry.data.seo_description}
   badge="San Pío de Pietrelcina &middot; Signos"
   crumbs={[
     { label: 'Padre Pío', href: '/padre-pio/' },

@@ -18,6 +18,8 @@ const { Content } = await render(entry);
 <ArticleLayout
   title={entry.data.titulo}
   resumen={entry.data.resumen}
+  seoTitle={entry.data.seo_title}
+  seoDescription={entry.data.seo_description}
   badge={`Jesús y sus Enseñanzas · ${entry.data.categoria}`}
   crumbs={[
     { label: 'Jesús y Enseñanzas', href: '/jesus/' },

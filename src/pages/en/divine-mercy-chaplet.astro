@@ -29,17 +29,19 @@ const articleSchema = {
   author: [
     {
       '@type': 'Organization',
-      name: 'Razón y Asombro',
+      name: 'Reason & Wonder',
       url: `${siteUrl}/autor/`,
     },
   ],
   publisher: {
     '@type': 'Organization',
-    name: 'Razón y Asombro',
-    url: `${siteUrl}/`,
+    name: 'Reason & Wonder',
+    url: `${siteUrl}/en/`,
     logo: {
       '@type': 'ImageObject',
-      url: `${siteUrl}/favicon.svg`,
+      url: `${siteUrl}/icons/icon-512.png`,
+      width: 512,
+      height: 512,
     },
   },
 };
@@ -85,7 +87,7 @@ const howToSchema = {
 ---
 
 <BaseLayout
-  title="The Chaplet of Divine Mercy: Prayers, Promises & History | Reason & Wonder"
+  title="Chaplet of Divine Mercy: Prayers, Promises & History"
   description="How to pray the Chaplet of Divine Mercy on standard rosary beads. History of St. Faustina Kowalska, the 3 PM Hour of Mercy, and promises from her Diary."
   image="/images/jesus-misericordioso-kazimirowski.jpg"
   lang="en"
@@ -98,8 +100,9 @@ const howToSchema = {
 
   <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
     <Breadcrumbs
+      lang="en"
       crumbs={[
-        { label: 'Saints & Mystics' },
+        { label: 'Interactive Rosary', href: '/en/interactive-rosary/' },
         { label: 'Chaplet of Divine Mercy' }
       ]}
     />
@@ -138,7 +141,7 @@ const howToSchema = {
           </p>
         </div>
         <a
-          href="/en/interactive-rosary/?prayer=coronilla"
+          href="/en/interactive-rosary/#prayer=coronilla"
           class="px-4 py-2 text-xs font-semibold rounded-xl bg-amber-700 hover:bg-amber-600 text-white shadow-sm transition-colors whitespace-nowrap"
         >
           Full-Screen Rosary &amp; Chaplet &rarr;
