@@ -4,6 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/ui/Hero.astro';
 import PillarCard from '../../components/ui/PillarCard.astro';
 import Breadcrumbs from '../../components/global/Breadcrumbs.astro';
+import padrePioImg from '../../assets/padre-pio/padre-pio-celebrando-misa.webp';
 
 const santosList = await getCollection('santos');
 const pioList = santosList.filter(
@@ -12,8 +13,9 @@ const pioList = santosList.filter(
 ---
 
 <BaseLayout
-  title="San Pío de Pietrelcina: Vida, Estigmas y Espiritualidad | Razón y Asombro"
-  description="Biografía de San Pío de Pietrelcina: peritajes clínicos de sus estigmas, exámenes del Santo Oficio y su profunda espiritualidad sacerdotal documentada."
+  title="San Pío de Pietrelcina (Padre Pío): Vida, Estigmas y Peritajes"
+  description="Biografía histórica de San Pío de Pietrelcina: cronología (1887–2002), los 4 peritajes médicos de sus estigmas, decretos del Santo Oficio y espiritualidad."
+  image={padrePioImg.src}
 >
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
     <Breadcrumbs crumbs={[{ label: 'Padre Pío' }]} />
@@ -52,6 +54,24 @@ const pioList = santosList.filter(
       </p>
       <p>
         En esta sección distinguimos cuidadosamente entre los hechos documentados por peritos médicos y actas vaticanas, las etapas de prueba canónica vividas por el fraile con obediencia ejemplar y la piedad popular. Puedes consultar nuestro expediente completo sobre <a href="/padre-pio/estudios-medicos-y-santo-oficio/" class="text-amber-700 dark:text-amber-400 font-semibold underline">los peritajes médicos y decretos del Santo Oficio</a>, o explorar otras figuras en <a href="/santos/" class="text-amber-700 dark:text-amber-400 font-semibold underline">Santos y Místicos</a>.
+      </p>
+
+      <div class="pt-4 border-t border-stone-200 dark:border-slate-800 space-y-3">
+        <h3 class="font-serif text-lg font-bold text-slate-950 dark:text-stone-100 m-0">
+          Cronología documentada (1887–2002)
+        </h3>
+        <ul class="list-disc pl-5 space-y-1.5 text-sm text-stone-700 dark:text-stone-300 m-0">
+          <li><strong>1887:</strong> Nace Francesco Forgione en Pietrelcina (Italia). Ingresa a los capuchinos en 1903 y es ordenado sacerdote en 1910.</li>
+          <li><strong>1918:</strong> Recibe los estigmas visibles en San Giovanni Rotondo (20 de septiembre).</li>
+          <li><strong>1919–1920:</strong> Cuatro peritajes médicos contrastados: Dr. Luigi Romanelli, Prof. Amico Bignami, Dr. Giorgio Festa y P. Agostino Gemelli.</li>
+          <li><strong>1923–1933:</strong> Medidas cautelares y restricciones temporales del Santo Oficio, acatadas por el fraile en obediencia; revocación en 1933.</li>
+          <li><strong>1956:</strong> Inaugura la obra de caridad médica <em>Casa Sollievo della Sofferenza</em>.</li>
+          <li><strong>1968–2002:</strong> Fallece el 23 de septiembre de 1968; beatificado en 1999 y canonizado por San Juan Pablo II el 16 de junio de 2002.</li>
+        </ul>
+      </div>
+
+      <p class="text-xs text-stone-500 dark:text-stone-400 m-0 pt-2 border-t border-stone-200 dark:border-slate-800">
+        <strong>Criterio editorial:</strong> No reproducimos frases apócrifas ni milagros populares sin cita verificable de tomo, carta o acta (ver <a href="/metodologia/" class="underline text-amber-700 dark:text-amber-400">metodología editorial</a>). Para comparar protocolos médicos eclesiales, consulta también el <a href="/ciencia-y-fe/lourdes-bureau-medical/" class="underline text-amber-700 dark:text-amber-400">Bureau Médical de Lourdes</a>.
       </p>
     </section>
 

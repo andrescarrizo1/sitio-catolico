@@ -4,13 +4,15 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/ui/Hero.astro';
 import PillarCard from '../../components/ui/PillarCard.astro';
 import Breadcrumbs from '../../components/global/Breadcrumbs.astro';
+import fatimaImg from '../../assets/fatima/fatima-milagro-del-sol-1917.webp';
 
 const fatimaList = await getCollection('fatima');
 ---
 
 <BaseLayout
-  title="Virgen de Fátima: Historia, Mensaje y Milagro del Sol | Razón y Asombro"
-  description="Apariciones de 1917 en Fátima: el mensaje de oración y penitencia, las consagraciones pontificias y el Milagro del Sol atestiguado por la prensa laica."
+  title="Virgen de Fátima (1917): Historia, Apariciones y Milagro del Sol"
+  description="Cronología documentada de las apariciones de la Virgen de Fátima (mayo–octubre 1917), los tres pastorcitos, el decreto de 1930 y el Milagro del Sol."
+  image={fatimaImg.src}
 >
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
     <Breadcrumbs crumbs={[{ label: 'Virgen de Fátima' }]} />
@@ -46,7 +48,37 @@ const fatimaList = await getCollection('fatima');
         Tras trece años de investigación canónica diocesana, el obispo de Leiria declaró el 13 de octubre de 1930 las visiones como «dignas de fe» y autorizó oficialmente el culto. El núcleo del mensaje no añade dogmas nuevos a la Revelación pública (cf. Catecismo, n. 67), sino que actualiza el llamado urgente del Evangelio a la <strong>conversión personal</strong>, la <strong>penitencia reparadora</strong>, la <strong>devoción al Inmaculado Corazón de María</strong> y el rezo cotidiano del <a href="/rosario/" class="text-amber-700 dark:text-amber-400 font-semibold underline">Santo Rosario</a>, del cual procede la jaculatoria rezada tras cada decena: <em>«Oh Jesús mío, perdona nuestros pecados...»</em>.
       </p>
       <p>
-        Para comprender con rigor cómo discierne la Iglesia este tipo de fenómenos, consulta también nuestra guía sobre los <a href="/ciencia-y-fe/criterios-vaticano-apariciones-sobrenaturales/" class="text-amber-700 dark:text-amber-400 font-semibold underline">criterios del Vaticano para apariciones sobrenaturales</a>.
+        Para comprender con rigor cómo discierne la Iglesia este tipo de fenómenos, consulta también nuestra guía sobre los <a href="/ciencia-y-fe/criterios-vaticano-apariciones-sobrenaturales/" class="text-amber-700 dark:text-amber-400 font-semibold underline">criterios del Vaticano para apariciones sobrenaturales</a> y nuestra guía práctica para aprender <a href="/rosario/como-rezar/" class="text-amber-700 dark:text-amber-400 font-semibold underline">cómo rezar el Santo Rosario paso a paso</a>.
+      </p>
+
+      <div class="pt-4 border-t border-stone-200 dark:border-slate-800 space-y-3">
+        <h3 class="font-serif text-lg font-bold text-slate-950 dark:text-stone-100 m-0">
+          Las seis apariciones de 1917 (Cova da Iria)
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+          <div class="p-3.5 rounded-xl bg-stone-50 dark:bg-slate-950 border border-stone-200 dark:border-slate-800">
+            <strong>13 de mayo:</strong> Primera aparición; invitación a rezar el Rosario cada día por la paz.
+          </div>
+          <div class="p-3.5 rounded-xl bg-stone-50 dark:bg-slate-950 border border-stone-200 dark:border-slate-800">
+            <strong>13 de junio:</strong> Devoción al Inmaculado Corazón de María y promesa de asistencia a Lucía.
+          </div>
+          <div class="p-3.5 rounded-xl bg-stone-50 dark:bg-slate-950 border border-stone-200 dark:border-slate-800">
+            <strong>13 de julio:</strong> Enseñanza de la jaculatoria del Rosario y anuncio de un signo público para octubre.
+          </div>
+          <div class="p-3.5 rounded-xl bg-stone-50 dark:bg-slate-950 border border-stone-200 dark:border-slate-800">
+            <strong>19 de agosto:</strong> Ocurrida en Valinhos tras el arresto civil de los niños en Ourém.
+          </div>
+          <div class="p-3.5 rounded-xl bg-stone-50 dark:bg-slate-950 border border-stone-200 dark:border-slate-800">
+            <strong>13 de septiembre:</strong> Multitud creciente; reiteración de la plegaria diaria del Rosario.
+          </div>
+          <div class="p-3.5 rounded-xl bg-stone-50 dark:bg-slate-950 border border-stone-200 dark:border-slate-800">
+            <strong>13 de octubre:</strong> Presentación como <em>Nuestra Señora del Rosario</em> y el <a href="/virgen-de-fatima/milagro-del-sol/" class="underline text-amber-700 dark:text-amber-400">Milagro del Sol</a>.
+          </div>
+        </div>
+      </div>
+
+      <p class="text-xs text-stone-500 dark:text-stone-400 m-0 pt-2 border-t border-stone-200 dark:border-slate-800">
+        <strong>Los tres pastorcitos:</strong> San Francisco Marto (1908–1919) y Santa Jacinta Marto (1910–1920), canonizados en Fátima por el Papa Francisco el 13 de mayo de 2017; y la Sierva de Dios Lucía dos Santos (1907–2005), religiosa carmelita cuyos escritos forman las <em>Memorias</em> conservadas en los archivos del santuario.
       </p>
     </section>
   </div>

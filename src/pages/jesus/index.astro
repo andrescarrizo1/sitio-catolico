@@ -4,13 +4,15 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/ui/Hero.astro';
 import PillarCard from '../../components/ui/PillarCard.astro';
 import Breadcrumbs from '../../components/global/Breadcrumbs.astro';
+import sermonImg from '../../assets/jesus/sermon-de-la-montana-bloch.webp';
 
 const jesusList = await getCollection('jesus');
 ---
 
 <BaseLayout
-  title="Jesús y sus Enseñanzas: Evangelio y Parábolas | Razón y Asombro"
-  description="Las enseñanzas de Jesucristo en los Evangelios: parábolas y Sermón de la Montaña analizados en su contexto del siglo I con aplicación práctica hoy."
+  title="Jesús y sus Enseñanzas: Evangelio, Parábolas y Bienaventuranzas"
+  description="Las enseñanzas de Jesucristo en los Evangelios: parábolas del Buen Samaritano y del Hijo Pródigo, y Sermón de la Montaña analizados con rigor bíblico."
+  image={sermonImg.src}
 >
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
     <Breadcrumbs crumbs={[{ label: 'Jesús y sus Enseñanzas' }]} />
@@ -66,5 +68,17 @@ const jesusList = await getCollection('jesus');
         />
       ))}
     </div>
+
+    <section class="mt-12 p-6 sm:p-8 rounded-2xl border border-stone-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-4 font-reading text-sm sm:text-base text-stone-700 dark:text-stone-300 leading-relaxed">
+      <h2 class="font-serif text-2xl font-bold text-slate-950 dark:text-stone-100 m-0">
+        Guía de lectura evangélica para hoy
+      </h2>
+      <p>
+        Para comprender con hondura las enseñanzas de Cristo en su marco histórico de Galilea y Judea del siglo I, recomendamos comenzar por el <a href="/jesus/sermon-de-la-montana-bienaventuranzas/" class="text-amber-700 dark:text-amber-400 font-semibold underline">Sermón de la Montaña y las Bienaventuranzas (Mt 5)</a>, continuar con la misericordia radical de la <a href="/jesus/parabola-del-hijo-prodigo/" class="text-amber-700 dark:text-amber-400 font-semibold underline">Parábola del Hijo Pródigo (Lc 15)</a> y contrastarla con la caridad concreta hacia el prójimo en <a href="/jesus/el-buen-samaritano/" class="text-amber-700 dark:text-amber-400 font-semibold underline">El Buen Samaritano (Lc 10)</a>.
+      </p>
+      <p>
+        Si deseas llevar estas escenas a la oración personal, acompáñalas con nuestros salmos y estudios en <a href="/biblia/" class="text-amber-700 dark:text-amber-400 font-semibold underline">Biblia y Conversión</a> o medita la vida completa de Cristo en el <a href="/rosario/" class="text-amber-700 dark:text-amber-400 font-semibold underline">Santo Rosario Interactivo</a>.
+      </p>
+    </section>
   </div>
 </BaseLayout>
