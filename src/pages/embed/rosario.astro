@@ -28,9 +28,15 @@ import '../../styles/global.css';
       aria-label="Atribución del Widget del Santo Rosario"
     >
       <div class="flex items-center gap-2 min-w-0">
-        <span class="inline-block w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
+        <span class="inline-block w-2 h-2 rounded-full bg-amber-400 shrink-0" aria-hidden="true"></span>
         <span class="truncate font-medium text-stone-300">
-          Santo Rosario Interactivo &middot; <strong class="text-white font-serif">Razón y Asombro</strong>
+          Santo Rosario Interactivo &middot; <a
+            href="https://razonyasombro.com/"
+            target="_blank"
+            rel="noopener"
+            class="text-white font-serif font-bold hover:text-amber-300 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded-sm"
+            title="Visitar Razón y Asombro"
+          >Razón y Asombro</a>
         </span>
       </div>
 
@@ -38,11 +44,11 @@ import '../../styles/global.css';
         href="https://razonyasombro.com/rosario/"
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-1 font-semibold text-amber-400 hover:text-amber-300 hover:underline shrink-0 ml-2"
+        class="inline-flex items-center gap-1 font-semibold text-amber-400 hover:text-amber-300 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded-sm shrink-0 ml-2"
         title="Abrir el Santo Rosario en razonyasombro.com"
       >
         <span>Pantalla completa</span>
-        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <svg class="w-3.5 h-3.5" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
         </svg>
       </a>
