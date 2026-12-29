@@ -62,22 +62,50 @@ const embedCodeSnippet = `<iframe
           </div>
           <h2 class="font-serif font-bold text-slate-900 dark:text-stone-100 text-base">Cero Mantenimiento</h2>
           <p class="text-xs text-stone-600 dark:text-stone-400">
-            Se ejecuta de forma aislada y ligera; no consume recursos de su servidor ni recopila datos personales de sus feligreses.
+            Se ejecuta de forma aislada y ligera; sin anuncios, sin registro, sin cookies publicitarias ni recopilación de datos personales de sus feligreses.
           </p>
         </div>
       </section>
 
       <!-- Código de Inserción -->
       <section class="space-y-4">
-        <h2 class="font-serif text-2xl font-bold text-slate-950 dark:text-stone-100 border-b border-stone-200 dark:border-slate-800 pb-2">
-          Código de Inserción (HTML Embed)
-        </h2>
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-stone-200 dark:border-slate-800 pb-2">
+          <h2 class="font-serif text-2xl font-bold text-slate-950 dark:text-stone-100">
+            Código de Inserción (HTML Embed)
+          </h2>
+          <div class="inline-flex rounded-xl bg-stone-200/70 dark:bg-slate-800 p-1 text-xs font-semibold" role="group" aria-label="Variante del widget">
+            <button
+              type="button"
+              data-embed-variant="rosario"
+              aria-pressed="true"
+              class="px-3 py-1.5 rounded-lg bg-amber-600 text-white transition-colors cursor-pointer"
+            >
+              Santo Rosario
+            </button>
+            <button
+              type="button"
+              data-embed-variant="coronilla"
+              aria-pressed="false"
+              class="px-3 py-1.5 rounded-lg text-stone-700 dark:text-stone-300 hover:bg-stone-300/60 dark:hover:bg-slate-700 transition-colors cursor-pointer"
+            >
+              Coronilla
+            </button>
+          </div>
+        </div>
         <p class="text-sm">
           Copie y pegue el siguiente bloque de código HTML dentro de la sección o página deseada de su portal web:
         </p>
 
         <div class="relative">
-          <pre class="p-4 sm:p-5 rounded-2xl bg-slate-950 text-stone-100 overflow-x-auto text-xs sm:text-sm font-mono border border-stone-800 leading-relaxed select-all"><code>{embedCodeSnippet}</code></pre>
+          <pre class="p-4 sm:p-5 pr-28 rounded-2xl bg-slate-950 text-stone-100 overflow-x-auto text-xs sm:text-sm font-mono border border-stone-800 leading-relaxed select-all"><code id="embed-code-block">{embedCodeSnippet}</code></pre>
+          <button
+            type="button"
+            id="copy-embed-btn"
+            class="absolute top-3 right-3 px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold shadow-sm transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+          >
+            Copiar código
+          </button>
+          <p id="copy-embed-status" class="sr-only" aria-live="polite"></p>
         </div>
 
         <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs sm:text-sm text-amber-900 dark:text-amber-300">
@@ -107,6 +135,13 @@ const embedCodeSnippet = `<iframe
           </div>
 
           <div class="p-4 rounded-xl bg-stone-100 dark:bg-slate-900 border border-stone-200 dark:border-slate-800">
+            <h3 class="font-bold text-slate-900 dark:text-stone-100 text-sm mb-1">Blogger</h3>
+            <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-400">
+              En el editor de entradas o páginas, cambie a <strong>«Vista HTML»</strong> y pegue el código completo del <code>&lt;iframe&gt;</code>; también puede añadirlo desde <em>Diseño &rarr; Añadir un gadget &rarr; HTML/JavaScript</em>.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-stone-100 dark:bg-slate-900 border border-stone-200 dark:border-slate-800">
             <h3 class="font-bold text-slate-900 dark:text-stone-100 text-sm mb-1">Wix, Squarespace o Webflow</h3>
             <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-400">
               Utilice el componente de «Elemento Embebido» o «Embed Code» e introduzca el fragmento de código. Verifique que la altura mínima configurada sea de al menos 760 píxeles.
@@ -115,29 +150,109 @@ const embedCodeSnippet = `<iframe
         </div>
       </section>
 
-      <!-- Vista Previa / Enlace al Widget -->
-      <section class="p-6 rounded-2xl bg-stone-100 dark:bg-slate-900 border border-stone-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div>
-          <h2 class="font-serif font-bold text-slate-950 dark:text-stone-100 text-base">
-            ¿Desea probar el widget en funcionamiento aislado?
-          </h2>
-          <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-400">
-            Puede abrir directamente la URL de inserción en su navegador para comprobar la interfaz limpia y responsiva.
-          </p>
+      <!-- Vista Previa Interactiva en Vivo -->
+      <section class="space-y-4">
+        <div class="p-6 rounded-2xl bg-stone-100 dark:bg-slate-900 border border-stone-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div>
+            <h2 class="font-serif font-bold text-slate-950 dark:text-stone-100 text-base">
+              Vista previa interactiva en vivo
+            </h2>
+            <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-400">
+              Así se verá exactamente el widget incrustado en su sitio parroquial o escolar.
+            </p>
+          </div>
+          <a
+            id="open-preview-link"
+            href="/embed/rosario/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-600 text-white font-semibold text-xs sm:text-sm hover:bg-amber-700 transition-colors shrink-0 shadow-sm"
+          >
+            <span>Abrir en pestaña aparte</span>
+            <svg class="w-4 h-4" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </a>
         </div>
-        <a
-          href="/embed/rosario/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-600 text-white font-semibold text-xs sm:text-sm hover:bg-amber-700 transition-colors shrink-0 shadow-sm"
-        >
-          <span>Abrir Vista Previa</span>
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-          </svg>
-        </a>
+
+        <iframe
+          id="live-embed-preview"
+          src="/embed/rosario/"
+          width="100%"
+          height="760"
+          style="border:0; border-radius:1rem; overflow:hidden; max-width:100%; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);"
+          title="Vista previa del Santo Rosario Interactivo - Razón y Asombro"
+          loading="lazy"
+        ></iframe>
       </section>
 
     </div>
   </div>
+
+  <script is:inline>
+    (function () {
+      const snippets = {
+        rosario: {
+          src: '/embed/rosario/',
+          code: `<iframe\n  src="https://razonyasombro.com/embed/rosario/"\n  width="100%"\n  height="760"\n  style="border:0; border-radius:1rem; overflow:hidden; max-width:100%; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);"\n  title="Santo Rosario Interactivo - Razón y Asombro"\n  loading="lazy"\n></iframe>`,
+        },
+        coronilla: {
+          src: '/embed/rosario/#prayer=coronilla',
+          code: `<iframe\n  src="https://razonyasombro.com/embed/rosario/#prayer=coronilla"\n  width="100%"\n  height="760"\n  style="border:0; border-radius:1rem; overflow:hidden; max-width:100%; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);"\n  title="Coronilla de la Divina Misericordia Interactiva - Razón y Asombro"\n  loading="lazy"\n></iframe>`,
+        },
+      };
+
+      const codeEl = document.getElementById('embed-code-block');
+      const previewEl = document.getElementById('live-embed-preview');
+      const openLinkEl = document.getElementById('open-preview-link');
+      const copyBtn = document.getElementById('copy-embed-btn');
+      const statusEl = document.getElementById('copy-embed-status');
+      const variantBtns = document.querySelectorAll('[data-embed-variant]');
+
+      variantBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-embed-variant') || 'rosario';
+          const cfg = snippets[key] || snippets.rosario;
+          if (codeEl) codeEl.textContent = cfg.code;
+          if (previewEl) previewEl.setAttribute('src', cfg.src);
+          if (openLinkEl) openLinkEl.setAttribute('href', cfg.src);
+          variantBtns.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.classList.toggle('bg-amber-600', active);
+            b.classList.toggle('text-white', active);
+            b.classList.toggle('text-stone-700', !active);
+            b.classList.toggle('dark:text-stone-300', !active);
+          });
+        });
+      });
+
+      if (copyBtn && codeEl) {
+        copyBtn.addEventListener('click', async () => {
+          const text = codeEl.textContent || '';
+          try {
+            await navigator.clipboard.writeText(text);
+            copyBtn.textContent = '¡Copiado!';
+            if (statusEl) statusEl.textContent = 'Código HTML copiado al portapapeles.';
+            setTimeout(() => {
+              copyBtn.textContent = 'Copiar código';
+            }, 2200);
+          } catch {
+            const range = document.createRange();
+            range.selectNodeContents(codeEl);
+            const sel = window.getSelection();
+            if (sel) {
+              sel.removeAllRanges();
+              sel.addRange(range);
+            }
+            copyBtn.textContent = 'Seleccionado';
+            if (statusEl) statusEl.textContent = 'Código seleccionado; use Ctrl+C para copiar.';
+            setTimeout(() => {
+              copyBtn.textContent = 'Copiar código';
+            }, 2500);
+          }
+        });
+      }
+    })();
+  </script>
 </BaseLayout>

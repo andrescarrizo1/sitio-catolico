@@ -304,6 +304,7 @@ export default function RosaryApp({ initialLang = 'es', initialPrayerType }: Ros
   const [vibrateEnabled, setVibrateEnabled] = useState<boolean>(true);
   const [fontSize, setFontSize] = useState<'normal' | 'large'>('normal');
   const [hasTrackedStart, setHasTrackedStart] = useState<boolean>(false);
+  const [hasTrackedComplete, setHasTrackedComplete] = useState<boolean>(false);
 
   const trackPrayerEvent = (eventName: string, params?: Record<string, any>) => {
     if (typeof window !== 'undefined' && typeof (window as any).trackGAEvent === 'function') {
@@ -327,6 +328,43 @@ export default function RosaryApp({ initialLang = 'es', initialPrayerType }: Ros
         navigator.serviceWorker.register('/sw-rosario.js', { scope: '/rosario/' }).catch(() => {});
       }
     }
+
+    const syncFromUrl = () => {
+      const params = new URLSearchParams(window.location.search);
+      const rawHash = window.location.hash ? window.location.hash.replace(/^#/, '') : '';
+      const hashParams = new URLSearchParams(rawHash.includes('=') ? rawHash : '');
+      const urlPrayer = (hashParams.get('prayer') || params.get('prayer'))?.toLowerCase();
+      const urlMystery = (
+        hashParams.get('misterio') ||
+        hashParams.get('mystery') ||
+        params.get('misterio') ||
+        params.get('mystery')
+      )?.toLowerCase();
+
+      if (urlPrayer === 'coronilla' || urlPrayer === 'rosario') {
+        setPrayerType(urlPrayer);
+        localStorage.setItem('rosary_prayer_type', urlPrayer);
+        setStage('intro');
+        setCurrentDecade(0);
+        setCurrentBead(0);
+        setHasTrackedStart(false);
+        setHasTrackedComplete(false);
+      }
+
+      if (urlMystery && MISTERIOS_DATA[urlMystery]) {
+        setActiveKey(urlMystery);
+        localStorage.setItem('rosary_active_set', urlMystery);
+        if (!urlPrayer && !initialPrayerType) {
+          setPrayerType('rosario');
+          localStorage.setItem('rosary_prayer_type', 'rosario');
+          setStage('intro');
+          setCurrentDecade(0);
+          setCurrentBead(0);
+          setHasTrackedStart(false);
+          setHasTrackedComplete(false);
+        }
+      }
+    };
 
     const params = new URLSearchParams(window.location.search);
     const rawHash = window.location.hash ? window.location.hash.replace(/^#/, '') : '';
@@ -367,6 +405,8 @@ export default function RosaryApp({ initialLang = 'es', initialPrayerType }: Ros
       }
     }
 
+    window.addEventListener('hashchange', syncFromUrl);
+
     const savedFlame = localStorage.getItem('rosary_flame');
     if (savedFlame !== null) setIncludeFlameOfLove(savedFlame === 'true');
 
@@ -395,6 +435,10 @@ export default function RosaryApp({ initialLang = 'es', initialPrayerType }: Ros
 
     const savedVibrate = localStorage.getItem('rosary_vibrate');
     if (savedVibrate !== null) setVibrateEnabled(savedVibrate === 'true');
+
+    return () => {
+      window.removeEventListener('hashchange', syncFromUrl);
+    };
   }, []);
 
   useEffect(() => {
@@ -429,6 +473,8 @@ export default function RosaryApp({ initialLang = 'es', initialPrayerType }: Ros
     setStage('intro');
     setCurrentDecade(0);
     setCurrentBead(0);
+    setHasTrackedStart(false);
+    setHasTrackedComplete(false);
     trackPrayerEvent('prayer_type_switch', {
       prayer_type: type,
     });
@@ -527,11 +573,14 @@ export default function RosaryApp({ initialLang = 'es', initialPrayerType }: Ros
           setStage('salve');
           setCurrentBead(0);
           persistState('salve', 4, 11);
-          trackPrayerEvent(prayerType === 'coronilla' ? 'chaplet_complete' : 'rosary_complete', {
-            prayer_type: prayerType,
-            mystery_key: activeKey,
-            language: language,
-          });
+          if (!hasTrackedComplete) {
+            setHasTrackedComplete(true);
+            trackPrayerEvent(prayerType === 'coronilla' ? 'chaplet_complete' : 'rosary_complete', {
+              prayer_type: prayerType,
+              mystery_key: activeKey,
+              language: language,
+            });
+          }
         }
       }
       return;
@@ -595,6 +644,8 @@ export default function RosaryApp({ initialLang = 'es', initialPrayerType }: Ros
       setStage('intro');
       setCurrentDecade(0);
       setCurrentBead(0);
+      setHasTrackedStart(false);
+      setHasTrackedComplete(false);
       persistState('intro', 0, 0);
     }
   };
