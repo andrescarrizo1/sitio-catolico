@@ -7,6 +7,8 @@ const baseSchema = z.object({
   slug: z.string().optional(),
   titulo: z.string().min(5).max(120),
   resumen: z.string().min(20).max(500),
+  seo_title: z.string().optional(),
+  seo_description: z.string().optional(),
   imagen: z.object({
     src: z.string(),
     alt: z.string().min(10, "El texto alternativo (alt) es obligatorio y descriptivo"),
@@ -131,6 +133,8 @@ export const biblia = defineCollection({
     tema_slug: z.string(),
     tema_titulo: z.string(),
     descripcion_pastoral: z.string(),
+    seo_title: z.string().optional(),
+    seo_description: z.string().optional(),
     versiculos: z.array(z.object({
       referencia: z.string(),
       texto: z.string(),

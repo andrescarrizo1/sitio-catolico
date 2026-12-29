@@ -802,6 +802,11 @@ export default {
       securityHeaders.set('Content-Security-Policy', "frame-ancestors 'self';");
     }
 
+    // Evitar indexación de archivos Markdown crudos expuestos en /public (ej. LICENCIAS.md)
+    if (url.pathname.toLowerCase().endsWith('.md')) {
+      securityHeaders.set('X-Robots-Tag', 'noindex, follow');
+    }
+
     // Política de caché explícita para activos estáticos inmutables (/_astro/* y /fonts/*)
     if (url.pathname.startsWith('/_astro/') || url.pathname.startsWith('/fonts/')) {
       securityHeaders.set('Cache-Control', 'public, max-age=31536000, immutable');

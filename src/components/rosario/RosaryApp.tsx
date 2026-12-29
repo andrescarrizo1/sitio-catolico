@@ -329,8 +329,15 @@ export default function RosaryApp({ initialLang = 'es', initialPrayerType }: Ros
     }
 
     const params = new URLSearchParams(window.location.search);
-    const urlPrayer = params.get('prayer')?.toLowerCase();
-    const urlMystery = params.get('misterio')?.toLowerCase() || params.get('mystery')?.toLowerCase();
+    const rawHash = window.location.hash ? window.location.hash.replace(/^#/, '') : '';
+    const hashParams = new URLSearchParams(rawHash.includes('=') ? rawHash : '');
+    const urlPrayer = (hashParams.get('prayer') || params.get('prayer'))?.toLowerCase();
+    const urlMystery = (
+      hashParams.get('misterio') ||
+      hashParams.get('mystery') ||
+      params.get('misterio') ||
+      params.get('mystery')
+    )?.toLowerCase();
 
     if (urlPrayer === 'coronilla' || urlPrayer === 'rosario') {
       setPrayerType(urlPrayer);

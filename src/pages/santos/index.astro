@@ -4,14 +4,16 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/ui/Hero.astro';
 import PillarCard from '../../components/ui/PillarCard.astro';
 import Breadcrumbs from '../../components/global/Breadcrumbs.astro';
+import carloImg from '../../assets/carlo-acutis-asisi.jpg';
 
 const santosList = await getCollection('santos');
 santosList.sort((a, b) => a.data.orden - b.data.orden);
 ---
 
 <BaseLayout
-  title="Santos y Místicos de la Iglesia Católica: Fe, Ciencia y Caridad | Razón y Asombro"
-  description="Biografías históricas y peritajes de grandes santos: San Carlo Acutis, Santa Faustina Kowalska y San Pío de Pietrelcina con rigor documental y espiritual."
+  title="Santos y Místicos de la Iglesia Católica: Biografías y Peritajes"
+  description="Biografías históricas y peritajes médicos de grandes santos: San Carlo Acutis, Santa Faustina Kowalska y San Pío de Pietrelcina con rigor documental."
+  image={carloImg.src}
 >
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
     <Breadcrumbs crumbs={[{ label: 'Santos y Místicos' }]} />
@@ -57,5 +59,17 @@ santosList.sort((a, b) => a.data.orden - b.data.orden);
         Monografía y estigmas de San Pío &rarr;
       </a>
     </div>
+
+    <section class="mt-10 p-6 sm:p-8 rounded-2xl border border-stone-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-4 font-reading text-sm sm:text-base text-stone-700 dark:text-stone-300 leading-relaxed">
+      <h2 class="font-serif text-2xl font-bold text-slate-950 dark:text-stone-100 m-0">
+        Cómo discierne la Iglesia la santidad: proceso canónico y consulta médica
+      </h2>
+      <p>
+        En la tradición católica, una canonización no es un homenaje sentimental sino la culminación de un largo juicio histórico, teológico y pericial. Antes de proponer a un bautizado como modelo universal, el Dicasterio para las Causas de los Santos examina la totalidad de sus escritos, los testimonios juramentados de testigos presenciales y —para beatificación y canonización— el dictamen de una junta médica independiente sobre presuntas curaciones inexplicables (análoga al protocolo del <a href="/ciencia-y-fe/lourdes-bureau-medical/" class="text-amber-700 dark:text-amber-400 font-semibold underline">Bureau Médical de Lourdes</a>).
+      </p>
+      <p>
+        En esta colección puedes explorar la vida y el catálogo eucarístico de <a href="/santos/carlo-acutis/" class="text-amber-700 dark:text-amber-400 font-semibold underline">San Carlo Acutis</a>, el Diario espiritual de <a href="/santos/faustina-kowalska/" class="text-amber-700 dark:text-amber-400 font-semibold underline">Santa Faustina Kowalska</a> (vinculado a nuestra sección de la <a href="/divina-misericordia/" class="text-amber-700 dark:text-amber-400 font-semibold underline">Divina Misericordia</a>) y los <a href="/padre-pio/estudios-medicos-y-santo-oficio/" class="text-amber-700 dark:text-amber-400 font-semibold underline">peritajes médicos sobre los estigmas del Padre Pío</a>.
+      </p>
+    </section>
   </div>
 </BaseLayout>

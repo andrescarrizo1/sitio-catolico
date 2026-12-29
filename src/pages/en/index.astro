@@ -9,34 +9,6 @@ const alternateLinks = [
   { hreflang: 'x-default', href: `${siteUrl}/` },
 ];
 
-const websiteSchema = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'WebSite',
-      '@id': `${siteUrl}/en/#website`,
-      'url': `${siteUrl}/en/`,
-      'name': 'Reason & Wonder',
-      'description': 'Catholic platform dedicated to proclaiming the truth of Jesus Christ, His biblical teachings, and documented signs of faith with historical and scientific rigor.',
-      'inLanguage': 'en',
-      'publisher': {
-        '@id': `${siteUrl}/#organization`
-      }
-    },
-    {
-      '@type': 'Organization',
-      '@id': `${siteUrl}/#organization`,
-      'name': 'Reason & Wonder (Razón y Asombro)',
-      'url': `${siteUrl}/`,
-      'logo': {
-        '@type': 'ImageObject',
-        'url': `${siteUrl}/favicon.svg`
-      },
-      'description': 'Catholic platform for doctrinal dissemination, historical investigation of miracles, and contemplative prayer.'
-    }
-  ]
-};
-
 const pilotFeatures = [
   {
     title: 'Interactive Holy Rosary',
@@ -70,13 +42,12 @@ const pilotFeatures = [
 ---
 
 <BaseLayout
-  title="Reason & Wonder | Catholic Faith and Science"
+  title="Catholic Faith, Science & Interactive Prayer"
   description="Catholic apologetics, forensic investigations (Shroud of Turin, Eucharistic Miracles), lives of saints, and interactive prayer tools with historical rigor."
   lang="en"
   alternateLinks={alternateLinks}
   alternateUrl="/"
 >
-  <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
 
   <!-- Hero Section -->
   <section class="relative overflow-hidden bg-gradient-to-b from-stone-900 via-slate-950 to-stone-900 text-white py-16 sm:py-24 border-b border-stone-800">

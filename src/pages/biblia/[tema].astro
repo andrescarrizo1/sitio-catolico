@@ -43,15 +43,17 @@ const articleSchema = {
     url: `${siteUrl}/`,
     logo: {
       '@type': 'ImageObject',
-      url: `${siteUrl}/favicon.svg`,
+      url: `${siteUrl}/icons/icon-512.png`,
+      width: 512,
+      height: 512,
     },
   },
 };
 ---
 
 <BaseLayout
-  title={`${data.tema_titulo} | Versículos Bíblicos y Meditación`}
-  description={data.descripcion_pastoral}
+  title={data.seo_title || `${data.tema_titulo} | Versículos Bíblicos y Meditación`}
+  description={data.seo_description || data.descripcion_pastoral}
   ogType="article"
 >
   <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
@@ -234,6 +236,28 @@ const articleSchema = {
         <a href="/rosario/misterios-de-hoy/" class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-800 hover:border-amber-500 transition-colors">
           <span class="block text-xs font-bold text-amber-700 dark:text-amber-400">Oración Diaria</span>
           <span class="font-serif font-semibold text-slate-900 dark:text-stone-100">Misterios del Rosario de Hoy &rarr;</span>
+        </a>
+        {data.tema_slug !== 'salmo-91-oracion-de-proteccion' && (
+          <a href="/biblia/salmo-91-oracion-de-proteccion/" class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-800 hover:border-amber-500 transition-colors">
+            <span class="block text-xs font-bold text-amber-700 dark:text-amber-400">Salterio</span>
+            <span class="font-serif font-semibold text-slate-900 dark:text-stone-100">Salmo 91: Oración de Protección &rarr;</span>
+          </a>
+        )}
+        {data.tema_slug !== 'salmo-23-el-senor-es-mi-pastor' && (
+          <a href="/biblia/salmo-23-el-senor-es-mi-pastor/" class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-800 hover:border-amber-500 transition-colors">
+            <span class="block text-xs font-bold text-amber-700 dark:text-amber-400">Salterio</span>
+            <span class="font-serif font-semibold text-slate-900 dark:text-stone-100">Salmo 23: El Señor es mi Pastor &rarr;</span>
+          </a>
+        )}
+        {data.tema_slug !== 'esperanza-ante-el-sufrimiento' && (
+          <a href="/biblia/esperanza-ante-el-sufrimiento/" class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-800 hover:border-amber-500 transition-colors">
+            <span class="block text-xs font-bold text-amber-700 dark:text-amber-400">Consuelo Bíblico</span>
+            <span class="font-serif font-semibold text-slate-900 dark:text-stone-100">Esperanza en el Sufrimiento &rarr;</span>
+          </a>
+        )}
+        <a href="/biblia/el-misterio-del-sufrimiento-en-la-biblia/" class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-800 hover:border-amber-500 transition-colors">
+          <span class="block text-xs font-bold text-amber-700 dark:text-amber-400">Exégesis y Magisterio</span>
+          <span class="font-serif font-semibold text-slate-900 dark:text-stone-100">Job, la Cruz y Salvifici Doloris &rarr;</span>
         </a>
       </div>
     </section>

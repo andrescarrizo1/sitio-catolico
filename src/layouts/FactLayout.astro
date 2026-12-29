@@ -13,6 +13,8 @@ import { getGitCommitDate } from '../utils/getGitDate';
 interface Props {
   title: string;
   resumen: string;
+  seoTitle?: string;
+  seoDescription?: string;
   badge?: string;
   crumbs: { label: string; href?: string }[];
   lugar?: string;
@@ -51,6 +53,8 @@ interface Props {
 const {
   title,
   resumen,
+  seoTitle,
+  seoDescription,
   badge,
   crumbs,
   lugar,
@@ -156,15 +160,17 @@ const articleSchema = {
     url: `${siteUrl}/`,
     logo: {
       '@type': 'ImageObject',
-      url: `${siteUrl}/favicon.svg`,
+      url: `${siteUrl}/icons/icon-512.png`,
+      width: 512,
+      height: 512,
     },
   },
 };
 ---
 
 <BaseLayout
-  title={title}
-  description={resumen}
+  title={seoTitle || title}
+  description={seoDescription || resumen}
   image={imageUrl}
   articleDate={rawPubDate ? new Date(rawPubDate) : undefined}
   articleModified={formattedRevDate ? formattedRevDate : (dateModifiedIso ? new Date(dateModifiedIso) : undefined)}

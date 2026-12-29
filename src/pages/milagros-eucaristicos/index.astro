@@ -4,13 +4,15 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/ui/Hero.astro';
 import PillarCard from '../../components/ui/PillarCard.astro';
 import Breadcrumbs from '../../components/global/Breadcrumbs.astro';
+import lancianoImg from '../../assets/milagros/lanciano-relicario.webp';
 
 const milagrosList = await getCollection('milagros');
 ---
 
 <BaseLayout
-  title="Milagros Eucarísticos y Ciencia | Peritajes Médicos e Históricos"
-  description="Pruebas científicas de los milagros eucarísticos de Lanciano, Buenos Aires (1996), Sokółka y Legnica: peritajes de miocardio humano, sangre AB y fuentes."
+  title="Milagros Eucarísticos y Ciencia: Peritajes Médicos, Lanciano y Buenos Aires"
+  description="Pruebas documentadas de los milagros eucarísticos de Lanciano, Buenos Aires (1996, Dr. Frederic Zugibe), Sokółka y Legnica: peritajes de miocardio y fuentes."
+  image={lancianoImg.src}
 >
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
     <Breadcrumbs crumbs={[{ label: 'Milagros Eucarísticos' }]} />
@@ -19,7 +21,7 @@ const milagrosList = await getCollection('milagros');
   <Hero
     badge="Ciencia &middot; Medicina Forense &middot; Fe"
     title="Milagros Eucarísticos bajo la Lupa de la Ciencia"
-    subtitle="Secciones histológicas de músculo cardíaco humano, presencia de glóbulos blancos vivos y sangre del grupo AB. Documentos de laboratorio examinados sin sensacionalismos."
+    subtitle="Secciones histológicas de músculo cardíaco humano, leucocitos intactos y sangre del grupo AB. Expedientes médicos examinados sin sensacionalismos ni leyendas sin fuente."
   />
 
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -35,7 +37,58 @@ const milagrosList = await getCollection('milagros');
         />
       ))}
     </div>
-    <section class="mt-14 p-6 sm:p-8 rounded-2xl border border-stone-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-5 font-reading text-sm sm:text-base text-stone-700 dark:text-stone-300 leading-relaxed">
+
+    <!-- Tabla comparativa verificada -->
+    <section class="mt-14 p-6 sm:p-8 rounded-2xl border border-stone-200 dark:border-slate-800 bg-stone-50 dark:bg-slate-900/60 space-y-4">
+      <h2 class="font-serif text-2xl font-bold text-slate-950 dark:text-stone-100 m-0">
+        Cuadro comparativo de los cuatro expedientes documentados
+      </h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="border-b border-stone-300 dark:border-slate-700 text-slate-900 dark:text-stone-100">
+              <th class="py-2 pr-3 font-serif">Caso</th>
+              <th class="py-2 pr-3 font-serif">Año / Lugar</th>
+              <th class="py-2 pr-3 font-serif">Investigadores clave</th>
+              <th class="py-2 pr-3 font-serif">Hallazgo principal</th>
+              <th class="py-2 font-serif">Estatus eclesial</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-stone-200 dark:divide-slate-800 text-stone-700 dark:text-stone-300">
+            <tr>
+              <td class="py-2.5 pr-3 font-semibold"><a href="/milagros-eucaristicos/lanciano/" class="text-amber-700 dark:text-amber-400 underline">Lanciano</a></td>
+              <td class="py-2.5 pr-3">s. VIII · Italia</td>
+              <td class="py-2.5 pr-3">Dr. Odoardo Linoli y Prof. Ruggero Bertelli (1971/1981)</td>
+              <td class="py-2.5 pr-3">Miocardio humano y sangre AB sin conservantes</td>
+              <td class="py-2.5">Aprobado por la Santa Sede</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-3 font-semibold"><a href="/milagros-eucaristicos/buenos-aires/" class="text-amber-700 dark:text-amber-400 underline">Buenos Aires</a></td>
+              <td class="py-2.5 pr-3">1996 · Argentina</td>
+              <td class="py-2.5 pr-3"><strong>Dr. Frederic Zugibe</strong> (peritaje ciego) y Dr. Ricardo Castañón</td>
+              <td class="py-2.5 pr-3">Tejido miocárdico con leucocitos intactos y sangre AB</td>
+              <td class="py-2.5">Signo bajo estudio eclesial</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-3 font-semibold"><a href="/milagros-eucaristicos/sokolka/" class="text-amber-700 dark:text-amber-400 underline">Sokółka</a></td>
+              <td class="py-2.5 pr-3">2008 · Polonia</td>
+              <td class="py-2.5 pr-3">Prof. Maria Sobaniec-Łotowska y Prof. Stanisław Sulkowski</td>
+              <td class="py-2.5 pr-3">Fusión microscópica de miofibrillas cardíacas y almidón</td>
+              <td class="py-2.5">Aprobado por el obispo local</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-3 font-semibold"><a href="/milagros-eucaristicos/legnica/" class="text-amber-700 dark:text-amber-400 underline">Legnica</a></td>
+              <td class="py-2.5 pr-3">2013 · Polonia</td>
+              <td class="py-2.5 pr-3">Prof. Mirosław Parafiniuk (Universidad Médica de Szczecin)</td>
+              <td class="py-2.5 pr-3">Músculo estriado similar a miocardio en agonía con ADN humano</td>
+              <td class="py-2.5">Aprobado por el obispo local</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="mt-10 p-6 sm:p-8 rounded-2xl border border-stone-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-5 font-reading text-sm sm:text-base text-stone-700 dark:text-stone-300 leading-relaxed">
       <h2 class="font-serif text-2xl font-bold text-slate-950 dark:text-stone-100 m-0">
         Transustanciación, Peritajes Histológicos y Prudencia Canónica
       </h2>
@@ -43,10 +96,13 @@ const milagrosList = await getCollection('milagros');
         La Iglesia Católica enseña por fe divina que, mediante la consagración en la Santa Misa, la sustancia del pan y del vino se convierte real y verdaderamente en el Cuerpo y la Sangre de Nuestro Señor Jesucristo, permaneciendo intactas las apariencias sensibles (<em>Catecismo de la Iglesia Católica</em>, n. 1376). A lo largo de los siglos, en circunstancias excepcionales, se han documentado signos en los que esas especies visibles mostraron características biológicas de carne o sangre.
       </p>
       <p>
-        En esta colección examinamos expedientes sometidos a microscopía óptica, electrónica e inmunología —como <a href="/milagros-eucaristicos/lanciano/" class="text-amber-700 dark:text-amber-400 font-semibold underline">Lanciano</a>, <a href="/milagros-eucaristicos/buenos-aires/" class="text-amber-700 dark:text-amber-400 font-semibold underline">Buenos Aires</a>, <a href="/milagros-eucaristicos/sokolka/" class="text-amber-700 dark:text-amber-400 font-semibold underline">Sokółka</a> y <a href="/milagros-eucaristicos/legnica/" class="text-amber-700 dark:text-amber-400 font-semibold underline">Legnica</a>—, distinguiendo siempre entre los hechos observables en laboratorio, el grado de reconocimiento eclesial de cada caso y el límite metodológico de la ciencia experimental.
+        En esta colección examinamos expedientes sometidos a microscopía óptica, electrónica e inmunología —como <a href="/milagros-eucaristicos/lanciano/" class="text-amber-700 dark:text-amber-400 font-semibold underline">Lanciano</a>, el <a href="/milagros-eucaristicos/buenos-aires/" class="text-amber-700 dark:text-amber-400 font-semibold underline">signo eucarístico de Buenos Aires (1996) y el peritaje a ciegas del Dr. Frederic Zugibe</a>, <a href="/milagros-eucaristicos/sokolka/" class="text-amber-700 dark:text-amber-400 font-semibold underline">Sokółka</a> y <a href="/milagros-eucaristicos/legnica/" class="text-amber-700 dark:text-amber-400 font-semibold underline">Legnica</a>—, distinguiendo siempre entre los hechos observables en laboratorio, el grado de reconocimiento eclesial de cada caso y el límite metodológico de la ciencia experimental.
       </p>
       <p>
-        Esta labor de documentación sigue el impulso evangelizador de <a href="/santos/carlo-acutis/" class="text-amber-700 dark:text-amber-400 font-semibold underline">San Carlo Acutis</a> y se complementa con los expedientes forenses de nuestra sección de <a href="/ciencia-y-fe/" class="text-amber-700 dark:text-amber-400 font-semibold underline">Ciencia y Fe</a>.
+        Esta labor de documentación sigue el impulso evangelizador de <a href="/santos/carlo-acutis/" class="text-amber-700 dark:text-amber-400 font-semibold underline">San Carlo Acutis</a> y se complementa con el marco doctrinal de las <a href="/ciencia-y-fe/criterios-vaticano-apariciones-sobrenaturales/" class="text-amber-700 dark:text-amber-400 font-semibold underline">normas del Vaticano de 2024</a> y la sección de <a href="/ciencia-y-fe/" class="text-amber-700 dark:text-amber-400 font-semibold underline">Ciencia y Fe</a>.
+      </p>
+      <p class="text-xs text-stone-500 dark:text-stone-400 m-0 pt-2 border-t border-stone-200 dark:border-slate-800">
+        <strong>Fuentes de referencia del índice:</strong> O. Linoli (<em>Quaderni Sclavo</em>, 1971); informe pericial del Dr. F. Zugibe (Buenos Aires, 2005); F. Serafini, <em>Un cardiologo visita Gesù</em> (2018); comunicados oficiales de Białystok (2009) y Legnica (2016); <em>Catecismo de la Iglesia Católica</em> (nn. 1373–1381).
       </p>
     </section>
   </div>

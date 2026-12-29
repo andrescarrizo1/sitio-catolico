@@ -6,18 +6,25 @@ interface Crumb {
 
 interface Props {
   crumbs: Crumb[];
+  lang?: 'es' | 'en';
 }
 
-const { crumbs } = Astro.props;
+const { crumbs, lang } = Astro.props;
 
-const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, '') : (import.meta.env.PUBLIC_SITE_URL || 'http://localhost:4321');
+const resolvedLang = lang ?? (Astro.url.pathname.startsWith('/en/') || Astro.url.pathname === '/en' ? 'en' : 'es');
+const isEn = resolvedLang === 'en';
+const homeLabel = isEn ? 'Home' : 'Inicio';
+const homeHref = isEn ? '/en/' : '/';
+const ariaLabel = isEn ? 'Breadcrumb' : 'Miga de pan';
+
+const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, '') : (import.meta.env.PUBLIC_SITE_URL || 'https://razonyasombro.com');
 
 const schemaItems = [
   {
     '@type': 'ListItem',
     position: 1,
-    name: 'Inicio',
-    item: siteUrl,
+    name: homeLabel,
+    item: `${siteUrl}${homeHref}`,
   },
   ...crumbs.map((crumb, idx) => ({
     '@type': 'ListItem',
@@ -34,11 +41,11 @@ const breadcrumbSchema = {
 };
 ---
 
-<nav aria-label="Miga de pan" class="no-print py-3 sm:py-4 text-xs sm:text-sm text-stone-500 dark:text-stone-400">
+<nav aria-label={ariaLabel} class="no-print py-3 sm:py-4 text-xs sm:text-sm text-stone-500 dark:text-stone-400">
   <ol class="flex flex-wrap items-center gap-1.5 sm:gap-2">
     <li>
-      <a href="/" class="hover:text-amber-700 dark:hover:text-amber-400 transition-colors">
-        Inicio
+      <a href={homeHref} class="hover:text-amber-700 dark:hover:text-amber-400 transition-colors">
+        {homeLabel}
       </a>
     </li>
     {crumbs.map((crumb, idx) => {
